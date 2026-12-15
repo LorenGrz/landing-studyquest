@@ -91,6 +91,6 @@
 @media (max-width: 1023px) { #pantallas .frame--split, #stack .frame--split { margin-top: var(--s-7); } }
 
 /* the stack: the twelve technologies in three plain columns under the split */
-.stack-list { margin-top: var(--s-7); }
+.stack-list { margin-top: var(--s-6); }
 @media (max-width: 639px) { .stack-list { grid-template-columns: 1fr 1fr; row-gap: var(--s-6); } .stack-list > * { grid-column: auto; } }
 .stack-items { margin: var(--s-3) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); }
