@@ -6,9 +6,9 @@ Da contexto completo del producto (capturas reales de la app, features, stack) a
 
 ## Stack
 
-- Next.js 16 (App Router, `output: 'export'`)
-- Tailwind CSS
+- Next.js 16 (App Router, `output: 'export'`), React 19
 - TypeScript
+- Diseño con el kit de taste-skill (CSS y JS planos en `public/assets/`), sin Tailwind (ver `docs/decisions/0002-taste-kit-instead-of-tailwind.md`)
 
 ## Desarrollo local
 
