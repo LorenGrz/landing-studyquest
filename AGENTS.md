@@ -16,10 +16,9 @@ Sitio estático de portfolio para [StudyQuest](https://github.com/LorenGrz/Study
 ## Stack
 
 - Next.js 16 (App Router, `output: 'export'` to `out/`), React 19, TypeScript. npm, Node 22 (the CI's).
-- Design: the taste-skill kit (`design-taste-frontend`, taste-skill 2.5), plain CSS and JS copied unchanged into
-  `public/assets/`. No Tailwind (ADR 0002).
+- Design: plain CSS in `app/page.css` (no kit, no Tailwind). taste-skill was a reference only (2026-12-16).
 - Deploy: GitHub Pages from `master` (`.github/workflows/deploy.yml`); `basePath` `/landing-studyquest` only under
-  GitHub Actions (`next.config.js`, mirrored in `lib/base.ts` for the kit's asset URLs).
+  GitHub Actions (`next.config.js`, mirrored in `lib/base.ts` for files under `public/`).
 
 ## Commands
 
@@ -27,51 +26,19 @@ Sitio estático de portfolio para [StudyQuest](https://github.com/LorenGrz/Study
 
 ## Layout of the code
 
-- `app/layout.tsx`: metadata, the kit's stylesheets in the starter's order, the brand palette block, the fonts, the
-  inline motion flags and `app/page.css` inlined last.
-- `app/page.tsx`: the whole page (nav, seven sections, footer). `app/page.css`: only what sits inside a visual.
-- `components/KitScripts.tsx`: loads the kit's module scripts (`system.js`, motion, layout, diagrams) after hydration,
-  so React never re-renders over their DOM changes. `components/Icon.tsx`: Material Symbols glyphs for the app mocks.
-- `public/assets/`: the kit (never edit these files; copy the skill's newer version instead) and the stack's logos
-  in `icons/`. `public/dashboard.png`, `public/party-discovery.png`: the app's real screenshots.
+- `app/layout.tsx`: metadata, fonts (Geist, Geist Mono) and `app/page.css`.
+- `app/page.tsx`: the whole page. `lib/base.ts`: the base path for every file under `public/`.
+- `public/screens/`: the app's four real screens (dashboard, party, profile, tournaments), from
+  `docs/images` in LorenGrz/StudyQuest, as webp. `public/share.jpg`: the portfolio's cover of the app.
 
-## Design
+## Design (2026-12-16, Loren: "no tiene sentido", rehecha)
 
-Dealt with the taste skill for a software page (`data-type="software"`):
-
-- Hero `collage` (the app's dashboard and a "quest from your PDF" note on a `gradient-mesh` ground, seed 41), nav
-  `nav-mega`, footer `footer-columns`, close `close-type`, rhythm `space`, buttons `tonal`, radius `round`, lit ground
-  `sage`, type Geist + Geist Mono (display 500). Card ground `fluted-glass` (re-dealt from `painterly-landscape`:
-  cards allow one painted panel a group). Moment `liquid-type` on the brand line "Estudia. Compite. Gana.".
-- Palette from the brand (`start.mjs brand`): the app's dark ground and ink with its green `#10b981` as accent and
-  action. The app's violet primary is left out and its neutrals turned from hue 284 to 255 (taste never uses violet).
-  The ⚡ of the app is the logo and the favicon (in place of a dealt mark).
-- Sections, one a screen: hero, `#salas` (Party Discovery window and chat), `#pantallas` (the two screenshots),
-  `#lema` (the moment), `#funciones` (four feature cards, two screens), `#stack` (hub diagram and the stack list),
-  `#faq`, then the closing footer. Outbound links: the app (`https://lorengrz.github.io/StudyQuest/`), the repo,
-  the portfolio and a mailto.
-- Copy in rioplatense Spanish under taste's copy rules; facts, numbers and stack are the original page's. The mock
-  data inside the app mocks (handles, subjects, ELO numbers) is illustrative.
-
-## Rerun the taste checks and the gate
-
-Taste's work files stay out of git (`.taste-skill/`, `shots/`). With the skill at `$K`
-(`~/.claude/skills/design-taste-frontend`) and Node 22 as `node`, from the repo root:
-
-```bash
-npm run build
-node $K/scripts/copy-lint.mjs out/index.html --kind software
-node $K/scripts/consistency.mjs out/index.html --root out --page software \
-  --category "app de estudio en grupo" --primary "Probar la app" --profile .taste-skill/chrome-check
-node $K/assets/layout/check.mjs --url out/index.html --root out --profile .taste-skill/chrome-layout \
-  --sizes 1440x900,1024x768,820x1180,768x1024,390x844 --shots .taste-skill/shots/layout
-node $K/scripts/gate.mjs --start out/index.html --root out --kind software \
-  --category "app de estudio en grupo" --primary "Probar la app"   # arms the gate (once)
-node $K/scripts/gate.mjs out/index.html                            # one round; rebuild before each
-```
-
-The gate must end in `GATE: PASS` before a design change merges. A FAIL judged false goes to
-`.taste-skill/waivers.json` with its reason (listed in `.agents/CONTEXT.md`), never worked around in the page.
+- The app's own colours: dark ground `#0d0d18`, violet action `#7c3aed`, indigo highlight `#4954f7`
+  (Loren chose them over taste's no-violet rule).
+- Only real screens of the app, in phone frames. No HTML mocks of the UI, no invented data or features.
+- Sections: hero (two phones), `#como` (3 steps), `#pantallas` (4 screens; a swipe row on phones),
+  `#stack`, close, footer. Facts follow the app's README and the portfolio's project entry.
+- Less text: no captions or decorative copy (Loren's rule).
 
 ## Workflow contract
 
